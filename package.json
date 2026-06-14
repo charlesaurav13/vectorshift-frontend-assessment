@@ -1,0 +1,16 @@
+{
+  "name": "frontend_technical_assessment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently --kill-others-on-fail -n BACKEND,FRONTEND -c cyan,magenta \"cd backend && uvicorn app.main:app --reload --host 127.0.0.1 --port 8000\" \"cd frontend && npm start\"",
+    "stop": "lsof -ti :8000,:3000,:3001 | xargs kill -9 2>/dev/null; echo 'All services stopped.'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
